@@ -1,0 +1,49 @@
+version: "3.8"
+
+services:
+  db:
+    image: mysql:8
+    environment:
+      # Use *_FILE variants to read secrets from files
+      MYSQL_DATABASE: appdb
+      MYSQL_USER_FILE: /run/secrets/db_user
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    secrets:
+      - db_user
+      - db_password
+    networks:
+      - appnet
+
+  web:
+    build: ./site
+    ports:
+      - "8080:80"
+    volumes:
+      - ./site:/var/www/html:rw  # bind mount your site code
+    environment:
+      DB_HOST: db
+      DB_NAME: appdb
+      DB_USER_FILE: /run/secrets/db_user
+      DB_PASS_FILE: /run/secrets/db_password
+    depends_on:
+      - db
+    secrets:
+      - db_user
+      - db_password
+    networks:
+      - appnet
+
+volumes:
+  mysql_data:
+
+networks:
+  appnet:
+
+secrets:
+  db_user:
+    file: ./secrets/db_user.txt
+  db_password:
+    file: ./secrets/db_password.txt

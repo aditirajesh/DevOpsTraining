@@ -1,0 +1,9 @@
+{
+  "version": "2.0",
+  "extensions": {
+    "blobs": {
+      "maxDegreeOfParallelism": 4,
+      "poisonBlobThreshold": 5
+    }
+  }
+}

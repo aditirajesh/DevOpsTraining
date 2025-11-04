@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: appdb
+      MYSQL_USER_FILE: /run/secrets/db_user
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    secrets:
+      - db_user
+      - db_password
+    networks:
+      - appnet
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  web:
+    image: yourrepo/php-apache-pdo:8.2     # the image you built
+    ports:
+      - "5050:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: appdb
+    volumes:
+      # Bind mount: host path -> container path
+      - type: bind
+        source: ./site
+        target: /var/www/html
+        read_only: false
+    secrets:
+      - db_user
+      - db_password
+    networks:
+      - appnet
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+      # Pin web to a node that actually has /abs/path/to/site
+      placement:
+        constraints:
+          - node.role == manager
+          # OR label your node and use: - node.labels.site == true
+
+networks:
+  appnet:
+    driver: overlay
+
+volumes:
+  mysql_data:
+
+secrets:
+  db_user:
+    external: true
+  db_password:
+    external: true

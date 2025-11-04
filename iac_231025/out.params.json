@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "hubCidr": {
+      "value": "10.0.0.0/16"
+    },
+    "hubName": {
+      "value": "aditi-vnet-hub"
+    },
+    "hubSubnetCidr": {
+      "value": "10.0.0.0/24"
+    },
+    "hubVMName": {
+      "value": "aditi-vm-hub"
+    },
+    "spoke1Cidr": {
+      "value": "10.1.0.0/16"
+    },
+    "spoke1Name": {
+      "value": "aditi-vnet-spoke1"
+    },
+    "spoke1SubnetCidr": {
+      "value": "10.1.0.0/24"
+    },
+    "spoke1VMName": {
+      "value": "aditi-vm-spoke1"
+    },
+    "spoke2Cidr": {
+      "value": "10.2.0.0/16"
+    },
+    "spoke2Name": {
+      "value": "aditi-vnet-spoke2"
+    },
+    "spoke2SubnetCidr": {
+      "value": "10.2.0.0/24"
+    },
+    "spoke2VMName": {
+      "value": "aditi-vm-spoke2"
+    },
+    "udr1Name": {
+      "value": "spoke1-udr"
+    },
+    "udr2Name": {
+      "value": "spoke2-udr"
+    },
+    "adminPassword": {
+      "value": "mypassword"
+    }
+  }
+}
