@@ -1,0 +1,44 @@
+version: '3.9'
+
+services:
+  app1:
+    build: ./app1
+    container_name: app1
+    expose:
+      - "5000"
+    networks:
+      - flasknet
+
+  app2:
+    build: ./app2
+    container_name: app2
+    expose:
+      - "5000"
+    networks:
+      - flasknet
+
+  app3:
+    build: ./app3
+    container_name: app3
+    expose:
+      - "5000"
+    networks:
+      - flasknet
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-proxy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app1
+      - app2
+      - app3
+    networks:
+      - flasknet
+
+networks:
+  flasknet:
+    external: true
